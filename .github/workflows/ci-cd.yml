@@ -1,0 +1,32 @@
+name: Java CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and unit-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: repository checkout
+        uses: actions/checkout@v6
+
+      - name: Java 21 setup and Maven dependencies caching
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: pom.xml
+
+      - name: Unit-tests run and JAR build
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: JAR executable upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: bank-jar
+          path: target/*-all.jar
+          if-no-files-found: error
