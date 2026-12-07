@@ -6,7 +6,7 @@
 
 ```powershell
 mvn clean package
-mvn compile exec:java -Dexec.mainClass=bank.Main
+java -jar target/bank-1.0-SNAPSHOT-all.jar
 ```
 
 ## Зависимости
@@ -156,5 +156,7 @@ Balance:       1000.0
 
 ## Проверка
 
-Сборка с помощью команды `mvn clean package`.  
+Команда `mvn test` проверяет расчёт баланса, превышение бюджета и соответствие операции типу категории.  
+Команда `mvn clean verify` запускает тесты и собирает JAR.
+
 Для ручной проверки можно запустить приложение, выполнить свои сценарии и перезапустить его.  
