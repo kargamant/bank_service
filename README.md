@@ -2,14 +2,25 @@
 
 Консольное приложение для учёта личных финансов.  
 
-## Запуск
+## Запуск из GitHub Container Registry
+
+Нужно скачать образ и запустить приложение следующими командами:
+
+```bash
+docker pull ghcr.io/kargamant/bank_service:latest
+docker run --rm -it -v bank-data:/app/data ghcr.io/kargamant/bank_service:latest
+```
+
+При пуше в `master` после успешной сборки и тестов джоба `publish` собирает образ из `Dockerfile` и публикует его с 2 тэгами. Тэг `latest` указывает на последнюю публикацию. Для запуска конкретной сборки нужно заменить `latest` в обеих командах на `build-N`, где `N` - номер запуска [GitHub Actions](https://github.com/kargamant/bank_service/actions/workflows/ci-cd.yml).
+
+## Запуск через Maven
 
 ```powershell
 mvn clean package
 java -jar target/bank-1.0-SNAPSHOT-all.jar
 ```
 
-## Зависимости
+### Зависимости для локальной сборки
 - JDK 21
 - Maven
 
